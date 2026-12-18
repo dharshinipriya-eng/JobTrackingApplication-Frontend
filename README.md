@@ -1,5 +1,6 @@
 # Job Tracking Application – Frontend
 
+<<<<<<< Updated upstream
 ## About the Project
 A web-based application developed using React.js to help users manage and track their job applications efficiently.
 
@@ -23,6 +24,24 @@ A web-based application developed using React.js to help users manage and track 
 
 ## Project Structure
 ```text
+=======
+Technologies Used
+React.js
+JavaScript
+HTML5
+CSS3
+Vite
+Axios 
+Features
+User Registration
+User Login
+JWT-based Authentication
+Add Job Applications
+View Job Applications
+Update Job Details
+Delete Job Applications
+Project Structure
+>>>>>>> Stashed changes
 job-tracking/
 ├── public/
 ├── src/
