@@ -10,8 +10,7 @@ A web-based application developed using React.js to help users manage and track 
 - HTML5
 - CSS3
 - Vite
-- Axios (if used)
-- Redux Toolkit (if used)
+- Axios 
 
 ## Features
 - User Registration
