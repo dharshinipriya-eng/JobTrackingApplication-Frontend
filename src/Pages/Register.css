@@ -1,0 +1,106 @@
+
+/* GLOBAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f1f5f9;
+}
+
+/* REGISTER PAGE */
+
+.register-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* REGISTER CARD */
+
+.register-box {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* HEADING */
+
+.register-box h2,
+.register-box h3 {
+    margin-bottom: 25px;
+    color: #1e293b;
+    font-size: 26px;
+}
+
+/* INPUT FIELDS */
+
+.register-box input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+.register-box input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 4px rgba(37, 99, 235, 0.2);
+}
+
+/* REGISTER BUTTON */
+
+.register-box button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 5px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.register-box button:hover {
+    background-color: #1d4ed8;
+}
+
+/* LOGIN LINK */
+
+.register-box p {
+    margin-top: 22px;
+    font-size: 14px;
+    color: #475569;
+}
+
+.register-box a {
+    color: #2563eb;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.register-box a:hover {
+    text-decoration: underline;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+    .register-box {
+        padding: 25px 20px;
+    }
+}

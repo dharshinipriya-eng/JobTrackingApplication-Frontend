@@ -1,7 +1,12 @@
+
 import React, { useEffect, useState } from "react";
 import api from "../Service/api";
+import "./Dashboard.css";
+
 function Dashboard() {
+
     const [jobs, setJobs] = useState([]);
+
     const [cmpName, setCmpName] = useState("");
     const [jobTitle, setJobTitle] = useState("");
     const [location, setLocation] = useState("");
@@ -9,7 +14,8 @@ function Dashboard() {
     const [salary, setSalary] = useState("");
 
     const [editId, setEditId] = useState(null);
-    // 1. GET all job applications
+
+    // Fetch all jobs belonging to the logged-in user
     const getJobs = async () => {
         try {
             const response = await api.get("/jobDetail/getUser");
@@ -19,19 +25,22 @@ function Dashboard() {
             setJobs(response.data);
 
         } catch (error) {
-            console.log("Error fetching jobs:", error.response?.data || error.message);
+            console.log(
+                "Error fetching jobs:",
+                error.response?.data || error.message
+            );
         }
     };
 
+    // Load jobs when dashboard opens
     useEffect(() => {
         getJobs();
     }, []);
 
-    // 2. ADD or UPDATE job application
+    // Add or update a job
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-    
         const jobData = {
             cmpName,
             jobTitle,
@@ -39,11 +48,15 @@ function Dashboard() {
             status,
             salary: Number(salary)
         };
+
         try {
 
             if (editId) {
 
-                await api.put(`/jobDetail/updating/${editId}`, jobData);
+                await api.put(
+                    `/jobDetail/updating/${editId}`,
+                    jobData
+                );
 
                 alert("Job updated successfully!");
 
@@ -51,10 +64,12 @@ function Dashboard() {
 
             } else {
 
-                await api.post("/jobDetail/addUser", jobData);
+                await api.post(
+                    "/jobDetail/addUser",
+                    jobData
+                );
 
                 alert("Job added successfully!");
-
             }
 
             setCmpName("");
@@ -66,12 +81,17 @@ function Dashboard() {
             getJobs();
 
         } catch (error) {
-            console.log("Error:", error.response?.data || error.message);
+
+            console.log(
+                "Error:",
+                error.response?.data || error.message
+            );
+
             alert("Operation failed!");
         }
     };
 
-    // 3. DELETE job application
+    // Delete a job
     const handleDelete = async (id) => {
 
         if (!window.confirm("Are you sure you want to delete this job?")) {
@@ -87,11 +107,15 @@ function Dashboard() {
             getJobs();
 
         } catch (error) {
-            console.log("Delete error:", error.response?.data || error.message);
+
+            console.log(
+                "Delete error:",
+                error.response?.data || error.message
+            );
         }
     };
 
-    // 4. EDIT job application
+    // Load job details into the form for editing
     const handleEdit = (job) => {
 
         setEditId(job.id);
@@ -103,156 +127,175 @@ function Dashboard() {
         setSalary(job.salary);
     };
 
-    // 5. LOGOUT
-    const handleLogout = () => {
+    // Cancel editing
+    const handleCancelEdit = () => {
 
-        localStorage.removeItem("token");
+        setEditId(null);
 
-        window.location.href = "/login";
+        setCmpName("");
+        setJobTitle("");
+        setLocation("");
+        setStatus("Applied");
+        setSalary("");
     };
 
+    // Logout
+    const handleLogout = () => {
+    localStorage.removeItem("token");
+    window.location.href = "/login";
+};
+
     return (
-        <div style={{ padding: "20px" }}>
 
-            <h2>Job Tracking Dashboard</h2>
+        <div className="dashboard">
 
-            <button onClick={handleLogout}>Logout</button>
+            <div className="dashboard-header">
 
-            <hr />
+                <h2>Job Tracking Dashboard</h2>
 
-            <h3>{editId ? "Update Job" : "Add New Job"}</h3>
-
-            <form onSubmit={handleSubmit}>
-
-                <input
-                    type="text"
-                    placeholder="Company Name"
-                    value={cmpName}
-                    onChange={(e) => setCmpName(e.target.value)}
-                    required
-                />
-
-                <br /><br />
-
-                <input
-                    type="text"
-                    placeholder="Job Title"
-                    value={jobTitle}
-                    onChange={(e) => setJobTitle(e.target.value)}
-                    required
-                />
-
-                <br /><br />
-
-                <input
-                    type="text"
-                    placeholder="Location"
-                    value={location}
-                    onChange={(e) => setLocation(e.target.value)}
-                    required
-                />
-                <br /><br />
-
-                <select
-                    value={status}
-                    onChange={(e) => setStatus(e.target.value)}
+                <button
+                    className="logout-button"
+                    onClick={handleLogout}
                 >
-                    <option value="Applied">Applied</option>
-                    <option value="Interview">Interview</option>
-                    <option value="Selected">Selected</option>
-                    <option value="Rejected">Rejected</option>
-                </select>
-
-                <br /><br />
-
-                <input
-                    type="number"
-                    placeholder="Salary"
-                    value={salary}
-                    onChange={(e) => setSalary(e.target.value)}
-                    required
-                />
-
-                <br /><br />
-
-                <button type="submit">
-                    {editId ? "Update Job" : "Add Job"}
+                    Logout
                 </button>
 
-                {editId && (
-                    <button
-                        type="button"
-                        onClick={() => {
-                            setEditId(null);
-                            setCmpName("");
-                            setJobTitle("");
-                            setLocation("");
-                            setStatus("Applied");
-                            setSalary("");
-                        }}
+            </div>
+
+            <div className="job-form-container">
+
+                <h3>{editId ? "Update Job" : "Add New Job"}</h3>
+
+                <form onSubmit={handleSubmit}>
+
+                    <input
+                        type="text"
+                        placeholder="Company Name"
+                        value={cmpName}
+                        onChange={(e) => setCmpName(e.target.value)}
+                        required
+                    />
+
+                    <input
+                        type="text"
+                        placeholder="Job Title"
+                        value={jobTitle}
+                        onChange={(e) => setJobTitle(e.target.value)}
+                        required
+                    />
+
+                    <input
+                        type="text"
+                        placeholder="Location"
+                        value={location}
+                        onChange={(e) => setLocation(e.target.value)}
+                        required
+                    />
+
+                    <select
+                        value={status}
+                        onChange={(e) => setStatus(e.target.value)}
                     >
-                        Cancel
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Selected">Selected</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+
+                    <input
+                        type="number"
+                        placeholder="Salary"
+                        value={salary}
+                        onChange={(e) => setSalary(e.target.value)}
+                        min="0"
+                        required
+                    />
+
+                    <button type="submit">
+                        {editId ? "Update Job" : "Add Job"}
                     </button>
+
+                    {editId && (
+                        <button
+                            type="button"
+                            className="cancel-button"
+                            onClick={handleCancelEdit}
+                        >
+                            Cancel
+                        </button>
+                    )}
+
+                </form>
+
+            </div>
+
+            <div className="job-list-container">
+
+                <h3>My Job Applications</h3>
+
+                {jobs.length === 0 ? (
+
+                    <p>No job applications found.</p>
+
+                ) : (
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Job Title</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Salary</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {jobs.map((job) => (
+
+                                <tr key={job.id}>
+
+                                    <td>{job.cmpName}</td>
+                                    <td>{job.jobTitle}</td>
+                                    <td>{job.location}</td>
+                                    <td>{job.status}</td>
+                                    <td>{job.salary}</td>
+
+                                    <td>
+
+                                        <button
+                                            className="edit-button"
+                                            onClick={() => handleEdit(job)}
+                                        >
+                                            Edit
+                                        </button>
+
+                                        <button
+                                            className="delete-button"
+                                            onClick={() => handleDelete(job.id)}
+                                        >
+                                            Delete
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                            ))}
+
+                        </tbody>
+
+                    </table>
+
                 )}
 
-            </form>
-
-            <hr />
-
-            <h3>Your Job Applications</h3>
-
-            {jobs.length === 0 ? (
-                <p>No job applications found.</p>
-            ) : (
-
-                <table border="1" cellPadding="10">
-
-                    <thead>
-                        <tr>
-                            <th>Company</th>
-                            <th>Job Title</th>
-                            <th>Location</th>
-                            <th>Status</th>
-                            <th>Salary</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        {jobs.map((job) => (
-
-                            <tr key={job.id}>
-
-                                <td>{job.cmpName}</td>
-                                <td>{job.jobTitle}</td>
-                                <td>{job.location}</td>
-                                <td>{job.status}</td>
-                                <td>{job.salary}</td>
-
-                                <td>
-
-                                    <button onClick={() => handleEdit(job)}>
-                                        Edit
-                                    </button>
-
-                                    <button onClick={() => handleDelete(job.id)}>
-                                        Delete
-                                    </button>
-
-                                </td>
-
-                            </tr>
-
-                        ))}
-
-                    </tbody>
-
-                </table>
-
-            )}
+            </div>
 
         </div>
     );
 }
+
 export default Dashboard;

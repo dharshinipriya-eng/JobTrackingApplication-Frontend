@@ -1,0 +1,145 @@
+
+html, body, #root {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+}
+
+.dashboard {
+    width: 95%;
+    max-width: 1250px;
+    min-height: 90vh;
+    margin: 30px auto !important;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.job-form-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto 40px;
+    padding: 25px;
+    background: #f8fafc;
+    border-radius: 10px;
+}
+
+.job-form-container h3,
+.job-list-container h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.job-form-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.job-form-container input,
+.job-form-container select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.logout-button,
+.delete-button {
+    background: #dc2626;
+    color: white;
+}
+
+.edit-button {
+    background: #16a34a;
+    color: white;
+}
+
+.job-form-container form button {
+    background: #2563eb;
+    color: white;
+}
+
+.job-list-container {
+    width: 100%;
+    margin-top: 30px;
+    overflow-x: auto;
+}
+
+.job-list-container table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.job-list-container th {
+    background: #2563eb;
+    color: white;
+    padding: 14px;
+}
+
+.job-list-container td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+@media (max-width: 768px) {
+    .dashboard {
+        width: 96%;
+        padding: 15px;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .job-list-container table {
+        min-width: 650px;
+    }
+    #root {
+    max-width: none !important;
+    display: block !important;
+}
+
+.dashboard {
+    display: block !important;
+    width: calc(100% - 60px) !important;
+    max-width: 1400px !important;
+    min-height: 90vh;
+    margin: 30px auto !important;
+    padding: 35px !important;
+}
+
+.job-form-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 30px auto !important;
+}
+
+.job-list-container {
+    width: 100%;
+    margin: 30px auto;
+}
+}
